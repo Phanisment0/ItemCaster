@@ -1,6 +1,6 @@
 debug: false
 
-prefix: "<gradient:#69DFFF:#5984CF>ItemCaster</gradient> | "
+lang: en_us
 
 menu_editor:
   auto_set_cooldown: true

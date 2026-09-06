@@ -25,7 +25,7 @@ public class SkillExecutor {
 
 	private Float power;
 	private Double cooldown;
-	private boolean show_cooldown;
+	private byte show_cooldown;
 	private Map<String, Object> variables = new HashMap<>();
 
 	public SkillExecutor(Skill skill, Player player) {
@@ -45,7 +45,7 @@ public class SkillExecutor {
 	}
 
 	public SkillExecutor setShowCooldown(boolean show) {
-		this.show_cooldown = show;
+		this.show_cooldown = (byte)(show ? 1 : 0);
 		return this;
 	}
 
@@ -58,7 +58,7 @@ public class SkillExecutor {
 		this.power = attributes.get(AttributeKeys.POWER, Float.class, 1.0f);
 		this.cooldown = attributes.get(AttributeKeys.COOLDOWN, Double.class, null);
 		this.variables = attributes.get(AttributeKeys.VARIABLES, Map.class, new HashMap<>());
-		this.show_cooldown = attributes.get(AttributeKeys.SHOW_COOLDOWN, Boolean.class, false);
+		this.show_cooldown = attributes.get(AttributeKeys.SHOW_COOLDOWN, Byte.class, (byte)0);
 		return this;
 	}
 
@@ -79,9 +79,12 @@ public class SkillExecutor {
 
 		MetaSkill meta_skill = (MetaSkill)skill;
 		
-		if (skill.onCooldown(caster) && show_cooldown) {
+		if (skill.onCooldown(caster) && show_cooldown == 1) {
 			double cd = (double)meta_skill.getCooldown(caster);
 			double max_cooldown = meta_skill.getCooldown().get().getMilliseconds();
+
+			player.sendMessage("result: cd" + cd + ", max_cd:" + max_cooldown);
+
 			if (this.cooldown != null) max_cooldown = this.cooldown;
 
 			var progress_bar = new ProgressBarParse(cd, max_cooldown);

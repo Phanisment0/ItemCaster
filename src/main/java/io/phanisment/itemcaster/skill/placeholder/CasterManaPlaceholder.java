@@ -13,6 +13,7 @@ import io.lumine.mythic.core.utils.annotations.MythicPlaceholder;
 import io.phanisment.itemcaster.Storage;
 import io.phanisment.itemcaster.mana_engine.ManaType;
 
+@SuppressWarnings("deprecation")
 @MythicPlaceholder(placeholder="caster.mana")
 public class CasterManaPlaceholder extends EntityNumericPlaceholder implements MetaPlaceholder {
 	public CasterManaPlaceholder(PlaceholderExecutor manager, MythicLineConfig config, String[] args) {

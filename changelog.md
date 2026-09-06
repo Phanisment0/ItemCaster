@@ -1,15 +1,39 @@
 Template
 ---
 *.*.*
-
-New Features
+## New Features
 - ...
 
-Fixes
+## Fixes
 - ...
 
-Removed Features
+## Removed Features
 - ...
+
+## Changes
+- ...
+
+---
+
+2.2.1
+## New Features
+- Translation language config for `en_us`(English) NOTE: Message that can be translated is fery small, i will add more in future(I had hard time on make menu translateable).
+
+## Fixes
+- Fix show cooldown not working.
+
+---
+
+2.2.0
+## New Features
+- New Activator is added.
+
+## Fixes
+- #1 In newer version of MythicMobs has change in there code. if you use this version on older version on MythicMobs will not supported.
+
+## Changes
+- Menu is rewirte to use MythicMobs menu library
+- This plugin doest need plugin NBTAPI again as dependency and use MythicMobs nbt handler library.
 
 ---
 

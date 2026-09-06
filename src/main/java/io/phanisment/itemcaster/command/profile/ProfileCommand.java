@@ -1,5 +1,7 @@
 package io.phanisment.itemcaster.command.profile;
 
+import static io.phanisment.itemcaster.ItemCaster.lang;
+
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
@@ -37,7 +39,7 @@ public class ProfileCommand extends Command<ItemCaster> {
 
 	@Override
 	public boolean onCommand(CommandSender sender, String[] args) {
-		CasterLogger.send(sender, "Command for Player data in ItemCaster");
+		CasterLogger.send(sender, lang().get("commands.profile.no-args"));
 		return true;
 	}
 

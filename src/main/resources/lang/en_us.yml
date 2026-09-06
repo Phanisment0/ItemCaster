@@ -1,0 +1,64 @@
+# Mini messsge color format is supported.
+prefix: "<gradient:#69DFFF:#5984CF>ItemCaster</gradient> | "
+
+commands:
+  no-args: "Main command for ItemCaster"
+  reload: "<red>Use mythicmobs reload command to reload this plugin.</red> `/mm r`"
+  handcaster-toggle: "Toggled Hand Activator to: {0}" # {0} Toggle condition
+  handcaster:
+    no-args:
+    set:
+      # {0} Player name
+      # {1} Ability name
+      applyed-at-player: "Set Hand Ability of <green>{0}</green> to <green>{1}"
+      unknown-ability: "<red>Unknown ability"
+      unknown-player: "<red>Unknown player"
+      is-console: "<red>Console must specify a player"
+    remove:
+      removed-at-player: "Removed Hand Ability of <green>{0}" # {0} Player name
+      unknown-player: "<red>Unknown player"
+      is-console: "<red>Console must specify a player"
+
+  profile:
+    no-args: "Command for Player data in ItemCaster"
+
+menus:
+  main:
+    
+  variable:
+    create-guide: |
+      Format: <yellow>key=value</yellow>
+      Example:<gray>
+      damage=10
+      name=\"Joe\"
+      light=true</gray>
+
+      Typed Value (Optional):<yellow>
+      (string) \"text\"
+      (number) 1 or 1.5
+        (float)
+        (integer)
+      (boolean) true or false</yellow>
+
+      Format: <yellow>key=(type)value</yellow>
+      Example:<gray>
+      string_number=\"10\" or string_number=(string)10
+      number=10 or number=1.5
+      boolean=true or boolean=false</gray>
+      
+      <yellow>Type to edit or type 'cancel' to cancel.</yellow>
+    edit-guide: |
+      Typed Value (Optional):<yellow>
+      (string) \"text\"
+      (number) 1 or 1.5
+        (float)
+        (integer)
+      (boolean) true or false</yellow>
+      
+      Format: <yellow>(type)value</yellow>
+      Example:<gray>
+      \"10\" or (string)10
+      10 or 1.5
+      true or false</gray>
+      
+      <yellow>Type to edit or type 'cancel' to cancel.</yellow>

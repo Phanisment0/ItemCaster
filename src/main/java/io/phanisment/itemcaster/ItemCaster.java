@@ -27,12 +27,16 @@ import io.phanisment.itemcaster.profile.ProfileManager;
 import io.phanisment.itemcaster.listener.CasterRunnable;
 import io.phanisment.itemcaster.registry.ExternalItemRegistry;
 import io.phanisment.itemcaster.registry.MythicPlaceholderRegistery;
+import io.phanisment.itemcaster.translation.Translation;
+import io.phanisment.itemcaster.translation.TranslationManager;
 import io.phanisment.itemcaster.item.external.CraftEngineExternalItem;
 import io.phanisment.itemcaster.item.external.ItemsAdderExternalItem;
 import io.phanisment.itemcaster.item.external.NexoExternalItem;
 import io.phanisment.itemcaster.item.external.OraxenExternalItem;
 
 public final class ItemCaster extends LuminePlugin {
+	public static Translation LANG;
+
 	private static final Map<String, Runnable> compact = new HashMap<>();
 	private static ItemCaster inst;
 	private static MythicBukkit core;
@@ -104,13 +108,15 @@ public final class ItemCaster extends LuminePlugin {
 	 */
 	public void reload() {
 		this.reloadConfig();
+		Storage.lang = this.getConfig().getString("lang", "en_us");
+		
+		LANG = TranslationManager.load();
+		
+		Storage.prefix = LANG.get("prefix");
+		Storage.debugging = this.getConfig().getBoolean("debug", false);
+		ProgressBarParse.TOTAL_BARS = this.getConfig().getInt("cooldown_bar.length", 20);
+
 		HandCaster.load();
-		
-		Storage.debugging = this.getConfig().getBoolean("debug");
-		ProgressBarParse.TOTAL_BARS = this.getConfig().getInt("cooldown_bar.length");
-		
-		String prefix = this.getConfig().getString("prefix");
-		if (!prefix.isEmpty()) Storage.prefix = prefix;
 	}
 
 	/**
@@ -125,6 +131,10 @@ public final class ItemCaster extends LuminePlugin {
 	 */
 	public static MythicBukkit core() {
 		return core;
+	}
+
+	public static Translation lang() {
+		return LANG;
 	}
 
 	static {

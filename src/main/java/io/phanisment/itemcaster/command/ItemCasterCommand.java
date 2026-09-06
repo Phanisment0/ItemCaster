@@ -1,5 +1,7 @@
 package io.phanisment.itemcaster.command;
 
+import static io.phanisment.itemcaster.ItemCaster.lang;
+
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
@@ -42,7 +44,7 @@ public class ItemCasterCommand extends Command<ItemCaster> {
 
 	@Override
 	public boolean onCommand(CommandSender sender, String[] args) {
-		CasterLogger.send(sender, "Main command for ItemCaster");
+		CasterLogger.send(sender, lang().get("commands.no-args"));
 		return true;
 	}
 

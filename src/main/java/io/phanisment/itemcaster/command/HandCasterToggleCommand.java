@@ -1,5 +1,7 @@
 package io.phanisment.itemcaster.command;
 
+import static io.phanisment.itemcaster.ItemCaster.lang;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +25,7 @@ public class HandCasterToggleCommand implements TabExecutor {
 		profile.save();
 
 		if (args.length == 1 && args[0] == "off") return true;
-		CasterLogger.send(sender, "Toggled Hand Activator to: " + (data.hand_toggle ? "<green>True" : "<red>False"));
+		CasterLogger.send(sender, lang().get("handcaster-toggle", (data.hand_toggle ? "<green>True" : "<red>False")));
 		return true;
 	}
 

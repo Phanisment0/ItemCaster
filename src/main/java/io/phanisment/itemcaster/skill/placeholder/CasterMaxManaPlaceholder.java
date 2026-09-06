@@ -13,6 +13,7 @@ import io.lumine.mythic.core.utils.annotations.MythicPlaceholder;
 import io.phanisment.itemcaster.Storage;
 import io.phanisment.itemcaster.mana_engine.ManaType;
 
+@SuppressWarnings("deprecation")
 @MythicPlaceholder(placeholder="caster.max_mana")
 public class CasterMaxManaPlaceholder extends EntityNumericPlaceholder implements MetaPlaceholder {
 	public CasterMaxManaPlaceholder(PlaceholderExecutor manager, MythicLineConfig config, String[] args) {

@@ -1,5 +1,7 @@
 package io.phanisment.itemcaster.command;
 
+import static io.phanisment.itemcaster.ItemCaster.lang;
+
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
@@ -36,7 +38,7 @@ public class ItemCasterRelaodCommand extends Command<ItemCaster> {
 
 	@Override
 	public boolean onCommand(CommandSender sender, String[] args) {
-		CasterLogger.send(sender, "<red>Use mythicmobs reload command to reload this plugin.</red> `/mm r`");
+		CasterLogger.send(sender, lang().get("commands.reload"));
 		return true;
 	}
 
