@@ -83,8 +83,6 @@ public class SkillExecutor {
 			double cd = (double)meta_skill.getCooldown(caster);
 			double max_cooldown = meta_skill.getCooldown().get().getMilliseconds();
 
-			player.sendMessage("result: cd" + cd + ", max_cd:" + max_cooldown);
-
 			if (this.cooldown != null) max_cooldown = this.cooldown;
 
 			var progress_bar = new ProgressBarParse(cd, max_cooldown);
