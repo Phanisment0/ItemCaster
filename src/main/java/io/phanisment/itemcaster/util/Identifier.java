@@ -3,8 +3,8 @@ package io.phanisment.itemcaster.util;
 import java.util.Objects;
 
 /**
- * This code is from source code <a href="https://maven.fabricmc.net/docs/yarn-1.21.1+build.3/net/minecraft/util/Identifier.html">Identifier</a> fabric yarn
- * but i change some to become more flexible.
+ * This code is from source code <a href="https://maven.fabricmc.net/docs/yarn-1.21.1+build.3/net/minecraft/util/Identifier.html">Identifier</a> fabric yarn,
+ * but I change some to become more flexible.
  */
 public final class Identifier implements Comparable<Identifier> {
 	private static final int MAX_VALID_CHAR = 128;
@@ -18,23 +18,17 @@ public final class Identifier implements Comparable<Identifier> {
 
 	/**
 	 * Automatically converts a valid identifier string into an Identifier.
-	 * 
+	 * <p>
 	 * Example:
 	 *  namespace:path
 	 * 
-	 * @param text
+	 * @param text input string
 	 * @throws IllegalIdentifierException if text is invalid
 	 */
 	public Identifier(String text) throws IllegalIdentifierException {
 		this(split(text));
 	}
 
-	/**
-	 * 
-	 * @param namespace
-	 * @param path
-	 * @throws IllegalIdentifierException
-	 */
 	public Identifier(String namespace, String path) throws IllegalIdentifierException {
 		if (namespace == null || namespace.isEmpty()) this.namespace = DEFAULT_NAMESPACE;
 		else if (!validNamespace(namespace)) throw new IllegalIdentifierException("Invalid namespace: " + namespace);
@@ -52,21 +46,21 @@ public final class Identifier implements Comparable<Identifier> {
 	private static Identifier split(String text) throws IllegalIdentifierException {
 		if (text == null || text.isEmpty()) throw new IllegalIdentifierException("Identifier cannot be empty");
 
-		int sparate_loc = -1;
+		int separate_loc = -1;
 		for (int i = 0; i < text.length(); i++) if (text.charAt(i) == NAMESPACE_SEPARATOR) {
-			sparate_loc = i;
+			separate_loc = i;
 			break;
 		}
 
 		String namespace;
 		String path;
 
-		if (sparate_loc == -1) {
+		if (separate_loc == -1) {
 			namespace = DEFAULT_NAMESPACE;
 			path = text;
 		} else {
-			namespace = sparate_loc == 0 ? DEFAULT_NAMESPACE : text.substring(0, sparate_loc);
-			path = text.substring(sparate_loc + 1);
+			namespace = separate_loc == 0 ? DEFAULT_NAMESPACE : text.substring(0, separate_loc);
+			path = text.substring(separate_loc + 1);
 		}
 
 		if (path.isEmpty()) throw new IllegalIdentifierException("Path cannot be empty");
@@ -135,8 +129,7 @@ public final class Identifier implements Comparable<Identifier> {
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) return true;
-		if (!(o instanceof Identifier)) return false;
-		var result = (Identifier)o;
+		if (!(o instanceof Identifier result)) return false;
 		return namespace.equals(result.namespace) && path.equals(result.path);
 	}
 

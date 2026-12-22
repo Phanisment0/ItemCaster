@@ -46,19 +46,22 @@ import static io.phanisment.itemcaster.util.ItemUtil.validateItem;
  */
 public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 	public static final NamespacedKey TYPE = new NamespacedKey(ItemCaster.core(), "type");
+	public static final NamespacedKey KEEP_ON_DEATH = new NamespacedKey(ItemCaster.core(), "keep_on_death");
 	public static final Map<String, CasterItem> ITEMS = new HashMap<>();
 	private final MythicItem mi;
 	private final MythicConfig config;
 
-	private boolean hide_tooltips = false;
+	private boolean hide_tooltips;
 	private ModelData model_data;
-	private List<SkillAttribute> abilities = new ArrayList<>();
+	private final List<SkillAttribute> abilities = new ArrayList<>();
+	private boolean keep_on_death;
 
 	public CasterItem(MythicItem mi) {
 		this.mi = mi;
 		this.config = mi.getConfig();
 
 		this.hide_tooltips = config.getBoolean("Options.HideTooltips");
+		this.keep_on_death = config.getBoolean("Options.KeepOnDeath");
 		this.model_data = new ModelData(config.getString("ModelItem"), mi);
 
 		try {
@@ -82,10 +85,12 @@ public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 
 		if (Storage.hasResourcePack() && model_data != null) model_data.applyModel(item);
 		if (ServerVersion.isAfterOrEq(MinecraftVersion.parse("1.20.5")) && hide_tooltips) meta.setHideTooltip(true);
+		if (keep_on_death) meta.getPersistentDataContainer().set(KEEP_ON_DEATH, PersistentDataType.BYTE, (byte)1);
 
 		item.setItemMeta(meta);
 
-		if (abilities != null && !abilities.isEmpty()) item = this.parseAbilities(item);
+		CompoundTagBuilder builder = core().getVolatileCodeHandler().getItemHandler().getNBTData(item).createBuilder();
+		if (!abilities.isEmpty()) item = this.parseAbilities(item, builder);
 
 		e.setItemStack(item);
 	}
@@ -109,10 +114,7 @@ public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 		}).build();
 	}
 
-	private ItemStack parseAbilities(ItemStack item) {
-		if (abilities.isEmpty()) return item;
-
-		CompoundTagBuilder builder = core().getVolatileCodeHandler().getItemHandler().getNBTData(item).createBuilder();
+	private ItemStack parseAbilities(ItemStack item, CompoundTagBuilder builder) {
 		List<CompoundTag> tags = new ArrayList<>();
 
 		for (SkillAttribute attribute : abilities) {
@@ -124,7 +126,7 @@ public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 		}
 
 		if (tags.isEmpty()) return item;
-		CompoundTag nbt = builder.put(SkillActivator.INSTANE, CompoundTagBuilder.create().put(SkillActivator.ABILITIES, new ListTag(CompoundTag.class, tags)).build()).build();
+		CompoundTag nbt = builder.put(SkillActivator.INSTANCE, CompoundTagBuilder.create().put(SkillActivator.ABILITIES, new ListTag(CompoundTag.class, tags)).build()).build();
 
 		return core().getVolatileCodeHandler().getItemHandler().setNBTData(item, nbt);
 	}
@@ -238,6 +240,11 @@ public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 		save("Group", group);
 	}
 
+	public void setKeepOnDeath(boolean keep) {
+		this.keep_on_death = keep;
+		save("Options.KeepOnDeath", keep);
+	}
+
 	// Remove /////////////////////////////
 
 	public void removeGlint() {
@@ -323,14 +330,19 @@ public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 		save("Options.FireResistant", null);
 	}
 
+	public void removeKeepOnDeath() {
+		keep_on_death = false;
+		save("Options.KeepOnDeath", null);
+	}
+
 	// Get /////////////////////////////////
 
 	public boolean getGlint() {
-		return mi.getEnchantGlint() == null ? false : mi.getEnchantGlint();
+		return mi.getEnchantGlint() != null && mi.getEnchantGlint();
 	}
 
 	public boolean getFireResistance() {
-		return mi.getFireResistant() == null ? false : mi.getFireResistant();
+		return mi.getFireResistant() != null && mi.getFireResistant();
 	}
 
 	public String getId() {
@@ -379,6 +391,10 @@ public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 
 	public int getCustomModelData() {
 		return this.mi.getCustomModelData();
+	}
+
+	public boolean getKeepOnDeath() {
+		return  this.keep_on_death;
 	}
 
 	public MythicItem getItem() {

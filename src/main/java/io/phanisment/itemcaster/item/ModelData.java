@@ -23,7 +23,7 @@ import java.util.Optional;
  * tooltip styles, and armor models.
  */
 public class ModelData {
-	private String name;
+	private final String name;
 	private Material type = Material.AIR;
 	private int model_index = 0;
 	private NamespacedKey item_model;
@@ -72,7 +72,7 @@ public class ModelData {
 		if (ServerVersion.isAfterOrEq(MinecraftVersion.parse("1.20.5")) && hasTooltipStyle()) meta.setTooltipStyle(this.tooltip_style);
 
 		if (ServerVersion.isAfterOrEq(MinecraftVersion.parse("1.21.3"))) {
-			// if (hasItemModel()) meta.setItemModel(this.item_model);
+			if (hasItemModel()) meta.setItemModel(this.item_model);
 			if (hasArmorModel()) {
 				EquippableComponent equippable = meta.getEquippable();
 				if (equippable != null) {
@@ -113,7 +113,7 @@ public class ModelData {
 	}
 
 	public boolean hasModelData() {
-		return this.model_index > 0 ? true : false;
+		return this.model_index > 0;
 	}
 
 	public boolean hasItemModel() {

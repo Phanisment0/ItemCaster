@@ -18,7 +18,7 @@ public class OraxenExternalItem implements IExternalItem {
 	@Override
 	public Optional<ItemStack> resolve(String[] parts, MythicItem item) {
 		ItemBuilder ib = OraxenItems.getItemById(parts[1]);
-		if (ib != null) {
+		if (ib == null) {
 			MythicLogger.errorItemConfig(item, item.getConfig(), "Nexo item not found: " + parts[1]);
 			return Optional.empty();
 		}

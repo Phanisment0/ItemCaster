@@ -6,7 +6,7 @@ import java.util.HashMap;
 
 /**
  * Registry for external item(other plugin item).
- * 
+ * <p>
  * This is uses for other plugin dev to register their custom items.
  */
 public final class ExternalItemRegistry {
@@ -22,9 +22,9 @@ public final class ExternalItemRegistry {
 	}
 
 	/**
-	 * Get all list of registered IExternalItem.
+	 * Get all map of registered IExternalItem.
 	 * 
-	 * @return list of registered item
+	 * @return map of registered item
 	 */
 	public static Map<String, IExternalItem> registered() {
 		return new HashMap<>(external_item);

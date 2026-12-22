@@ -1,16 +1,12 @@
 package io.phanisment.itemcaster.listener;
 
+import io.lumine.mythic.bukkit.events.*;
 import org.bukkit.event.Listener;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 
 import org.bukkit.entity.Player;
 
-import io.lumine.mythic.bukkit.events.MythicPostReloadedEvent;
-import io.lumine.mythic.bukkit.events.MythicConditionLoadEvent;
-import io.lumine.mythic.bukkit.events.MythicMechanicLoadEvent;
-import io.lumine.mythic.bukkit.events.MythicMobItemGenerateEvent;
-import io.lumine.mythic.bukkit.events.MythicPlayerSignalEvent;
 import io.lumine.mythic.bukkit.BukkitAdapter;
 
 import io.phanisment.itemcaster.item.CasterItem;
@@ -24,9 +20,17 @@ import io.phanisment.itemcaster.util.CasterLogger;
 import io.phanisment.itemcaster.util.ItemUtil;
 
 public class MythicListener implements Listener {
+	@EventHandler
+	public void onLoaded(MythicLoadedEvent e) {
+		reload();
+	}
 
 	@EventHandler
 	public void onReload(MythicPostReloadedEvent e) {
+		reload();
+	}
+
+	private static void reload() {
 		CasterItem.clear();
 		ItemCaster.inst().reload();
 		CasterLogger.log("[<gradient:#69DFFF:#5984CF>ItemCaster</gradient>] " + CasterColorCode.GREEN + "Plugin has finished reloading!");
@@ -34,7 +38,7 @@ public class MythicListener implements Listener {
 
 	@EventHandler(priority = EventPriority.HIGH)
 	public void onItemGenerate(MythicMobItemGenerateEvent e) {
-		CasterItem item = new CasterItem(e.getItem());
+		var item = new CasterItem(e.getItem());
 		item.applyData(e);
 	}
 
@@ -67,22 +71,14 @@ public class MythicListener implements Listener {
 		switch (event.getMechanicName().toLowerCase()) {
 			case "addamountitem" -> event.register(new AddAmountItemMechanic(config));
 			
-			case "addcrossbowprojectileitem" -> event.register(add_crossbow_projectile);
-			case "crossbowprojectile" -> event.register(add_crossbow_projectile);
-			
-			case "itemcaster:addenchantmentitem" -> event.register(add_enchantment);
-			case "itemcaster:enchantitem" -> event.register(add_enchantment);
-			case "itemcaster:enchant" -> event.register(add_enchantment);
-			case "addenchantmentitem" -> event.register(add_enchantment);
-			case "enchantitem" -> event.register(add_enchantment);
-			case "enchant" -> event.register(add_enchantment);
-			
-			case "addfoodlevel" -> event.register(add_food_level);
-			case "addfood"  -> event.register(add_food_level);
-			case "feed" -> event.register(add_food_level);
+			case "addcrossbowprojectileitem", "crossbowprojectile" -> event.register(add_crossbow_projectile);
 
-			case "addfoodsaturationlevel" -> event.register(add_food_saturation_level);
-			case "addfoodsaturation" -> event.register(add_food_saturation_level);
+			case "itemcaster:addenchantmentitem", "itemcaster:enchantitem", "itemcaster:enchant", "addenchantmentitem",
+			     "enchantitem", "enchant" -> event.register(add_enchantment);
+
+			case "addfoodlevel", "addfood", "feed" -> event.register(add_food_level);
+
+			case "addfoodsaturationlevel", "addfoodsaturation" -> event.register(add_food_saturation_level);
 
 			case "itemcaster:clearenchantmentsitem"-> event.register(clear_enchantment);
 			case "itemcaster:clearenchantments"-> event.register(clear_enchantment);
@@ -164,37 +160,15 @@ public class MythicListener implements Listener {
 		var consume_mana = new ConsumeManaCondition(config);
 
 		switch (event.getConditionName().toLowerCase()) {
-			case "isattackoncooldown" -> event.register(attack_cooldown);
-			case "isattackcooldown" -> event.register(attack_cooldown);
-			case "attackcooldown" -> event.register(attack_cooldown);
-			case "atkcd" -> event.register(attack_cooldown);
-			
-			case "hasfoodlevel" -> event.register(has_food_level);
-			case "foodlevel" -> event.register(has_food_level);
-			case "hasfood" -> event.register(has_food_level);
-
-			case "hasfoodsaturationlevel" -> event.register(has_food_saturation_level);
-			case "foodsaturationlevel" -> event.register(has_food_saturation_level);
-			case "hasfoodsaturation" -> event.register(has_food_saturation_level);
-
+			case "isattackoncooldown", "atkcd", "attackcooldown", "isattackcooldown" -> event.register(attack_cooldown);
+			case "hasfoodlevel", "foodlevel", "hasfood" -> event.register(has_food_level);
+			case "hasfoodsaturationlevel", "foodsaturationlevel", "hasfoodsaturation" -> event.register(has_food_saturation_level);
 			case "hashandcaster" -> event.register(new HasHandCasterCondition(config));
-
-			case "iscrossbowcharged" -> event.register(is_charged_crossbow_charged);
-			case "crossbowcharged" -> event.register(is_charged_crossbow_charged);
-
+			case "iscrossbowcharged", "crossbowcharged" -> event.register(is_charged_crossbow_charged);
 			case "itemdurability" -> event.register(new ItemDurabilityCondition(config));
-
-			case "itemcaster:mana" -> event.register(mana);
-			case "mana" -> event.register(mana);
-			
-			case "itemcaster:maxmana" -> event.register(max_mana);
-			case "maxmana" -> event.register(max_mana);
-
-			case "itemcaster:consumemana" -> event.register(consume_mana);
-			case "itemcaster:decreasemana" -> event.register(consume_mana);
-			case "consumemana" -> event.register(consume_mana);
-			case "decreasemana" -> event.register(consume_mana);
-			case "requiredmana" -> event.register(consume_mana);
+			case "itemcaster:mana", "mana" -> event.register(mana);
+			case "itemcaster:maxmana", "maxmana" -> event.register(max_mana);
+			case "itemcaster:consumemana", "itemcaster:decreasemana", "consumemana", "decreasemana", "requiredmana" -> event.register(consume_mana);
 		}
 
 		if (Storage.has_auraskills) switch (event.getConditionName().toLowerCase()) {

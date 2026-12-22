@@ -18,8 +18,8 @@ public class HandAbilityAttribute {
 	private final ConfigurationSection config;
 	
 	private String display;
-	private List<SkillCondition> conditions = new ArrayList<>();
-	private List<SkillAttribute> abilities = new ArrayList<>();
+	private final List<SkillCondition> conditions = new ArrayList<>();
+	private final List<SkillAttribute> abilities = new ArrayList<>();
 	
 	public HandAbilityAttribute(final Identifier id, final ConfigurationSection config) {
 		this.id = id;
@@ -31,8 +31,8 @@ public class HandAbilityAttribute {
 		this.display = config.getString("display");
 
 		List<String> string_conditions = config.getStringList("conditions");
-		for (int i = 0; i < string_conditions.size(); i++) {
-			SkillCondition sc = ItemCaster.core().getSkillManager().getCondition(string_conditions.get(i));
+		for (String stringCondition : string_conditions) {
+			SkillCondition sc = ItemCaster.core().getSkillManager().getCondition(stringCondition);
 
 			if (sc != null && !(sc instanceof InvalidCondition)) conditions.add(sc);
 			else CasterLogger.send("<red>Invalid Condition");

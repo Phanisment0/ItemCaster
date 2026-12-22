@@ -1,70 +1,66 @@
 package io.phanisment.itemcaster.skill;
 
-import java.util.Map;
-import java.util.function.Function;
-
-import io.lumine.mythic.core.utils.jnbt.Tag;
-import io.lumine.mythic.bukkit.MythicBukkit;
-import io.lumine.mythic.core.utils.jnbt.ByteTag;
-import io.lumine.mythic.core.utils.jnbt.CompoundTag;
-import io.lumine.mythic.core.utils.jnbt.DoubleTag;
-import io.lumine.mythic.core.utils.jnbt.FloatTag;
-import io.lumine.mythic.core.utils.jnbt.IntTag;
-import io.lumine.mythic.core.utils.jnbt.ListTag;
-import io.lumine.mythic.core.utils.jnbt.StringTag;
+import io.lumine.mythic.core.utils.jnbt.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import static io.phanisment.itemcaster.ItemCaster.core;
 
 public class SkillAttribute {
-	private static final Map<Class<?>, Function<Object, Tag>> SERIALIZERS = new HashMap<>();
-	private Map<String, Object> data = new HashMap<>();
+	private final Map<String, Object> data;
 
-	public static SkillAttribute of(Map<String, Tag> data) {
-		return new SkillAttribute(fromTagMap(data));
+	public SkillAttribute() {
+		this.data = new HashMap<>();
+	}
+
+	public SkillAttribute(Map<String, Object> data) {
+		this.data = new HashMap<>(data);
+	}
+
+	public SkillAttribute(CompoundTag tag) {
+		this.data = fromTagMap(tag.getValue());
+	}
+
+	public static SkillAttribute of(Map<String, Tag> tags) {
+		return new SkillAttribute(fromTagMap(tags));
 	}
 
 	public static SkillAttribute empty() {
 		return new SkillAttribute().skill("empty").activator("empty");
 	}
 
-	public SkillAttribute() {
-	}
-
-	public SkillAttribute(CompoundTag data) {
-		this(fromTagMap(data.getValue()));
-	}
-
-	public SkillAttribute(Map<String, Object> data) {
-		this.data = data;
-	}
-
 	public String skill() {
-		return this.get(AttributeKeys.SKILL, String.class, null);
+		return get(AttributeKeys.SKILL, String.class, null);
 	}
 
 	public SkillAttribute skill(String value) {
-		this.set(AttributeKeys.SKILL, String.class, value);
-		return this;
+		return set(AttributeKeys.SKILL, String.class, value);
 	}
 
 	public String activator() {
-		return this.get(AttributeKeys.ACTIVATOR, String.class, null);
+		return get(AttributeKeys.ACTIVATOR, String.class, null);
 	}
 
 	public SkillAttribute activator(String value) {
-		this.set(AttributeKeys.ACTIVATOR, String.class, value);
-		return this;
+		return set(AttributeKeys.ACTIVATOR, String.class, value);
 	}
 
+	@SuppressWarnings("unchecked")
 	public Map<String, Object> variable() {
-		return this.get(AttributeKeys.VARIABLES, Map.class, new HashMap<>());
+		Object value = data.get(AttributeKeys.VARIABLES.key);
+		if (value instanceof Map<?, ?> map) return (Map<String, Object>) map;
+
+		Map<String, Object> created = new HashMap<>();
+		data.put(AttributeKeys.VARIABLES.key, created);
+		return created;
 	}
 
 	public SkillAttribute variable(Map<String, Object> value) {
-		this.set(AttributeKeys.VARIABLES, Map.class, value);
-		return this;
+		return set(AttributeKeys.VARIABLES, Map.class, value);
 	}
 
 	public SkillAttribute variable(String key, Object value) {
@@ -73,67 +69,100 @@ public class SkillAttribute {
 	}
 
 	public <T> SkillAttribute set(AttributeKeys key, Class<T> type, T value) {
-		this.data.put(key.toString(), value);
+		if (value == null) data.remove(key.key);
+		else data.put(key.key, value);
 		return this;
 	}
 
 	public void unset(AttributeKeys key) {
-		this.data.remove(key.toString());
+		data.remove(key.key);
 	}
 
 	public <T> T get(AttributeKeys key, Class<T> type, T def) {
-		Object value = data.get(key.toString());
-		if (value == null) return def;
-		return type.isInstance(value) ? type.cast(value) : def;
+		Object value = data.get(key.key);
+		if (type.isInstance(value)) return type.cast(value);
+		if (value instanceof Number n) {
+			if (type == Boolean.class) return type.cast(n.intValue() != 0);
+			if (type == Byte.class) return type.cast(n.byteValue());
+			if (type == Integer.class) return type.cast(n.intValue());
+			if (type == Float.class) return type.cast(n.floatValue());
+			if (type == Double.class) return type.cast(n.doubleValue());
+		}
+		return def;
 	}
 
 	public boolean has(AttributeKeys key) {
-		return data.containsKey(key.toString());
+		return data.containsKey(key.key);
 	}
 
 	public Map<String, Object> getAsMap() {
 		return data;
 	}
 
-	public Map<String, Tag> gatAsMapTag() {
+	public Map<String, Tag> getAsTagMap() {
+		return toTagMap(data);
+	}
+
+	public CompoundTag getAsCompound() {
+		return toCompound(data);
+	}
+
+	@Override
+	public String toString() {
+		return data.toString();
+	}
+
+	private static CompoundTag toCompound(Map<?, ?> map) {
+		return core().getVolatileCodeHandler().createCompoundTag(toTagMap(map));
+	}
+
+	private static Map<String, Tag> toTagMap(Map<?, ?> map) {
 		Map<String, Tag> tags = new HashMap<>();
-		for (var entry : data.entrySet()) {
+		for (var entry : map.entrySet()) {
 			Tag tag = toTag(entry.getValue());
-			if (tag != null) tags.put(entry.getKey(), tag);
+			if (tag != null) tags.put(String.valueOf(entry.getKey()), tag);
 		}
 		return tags;
 	}
 
-	public CompoundTag getAsCompound() {
-		Map<String, Tag> tags = new HashMap<>();
-		for (var entry : data.entrySet()) {
-			Tag tag = toTag(entry.getValue());
-			if (tag != null) tags.put(entry.getKey(), tag);
-		}
-		return MythicBukkit.inst().getVolatileCodeHandler().createCompoundTag(tags);
-	}
-
 	private static Tag toTag(Object value) {
-		if (value == null) return null;
-		var serializer = findSerializer(value);
-		return serializer == null ? null : serializer.apply(value);
+		if (value instanceof String s) return new StringTag(s);
+		if (value instanceof Boolean b) return new ByteTag((byte) (b ? 1 : 0));
+		if (value instanceof Byte b) return new ByteTag(b);
+		if (value instanceof Short s) return new ShortTag(s);
+		if (value instanceof Integer i) return new IntTag(i);
+		if (value instanceof Long l) return new LongTag(l);
+		if (value instanceof Float f) return new FloatTag(f);
+		if (value instanceof Double d) return new DoubleTag(d);
+		if (value instanceof Map<?, ?> map) return toCompound(map);
+		if (value instanceof List<?> list) return toListTag(list);
+		return null;
 	}
 
-	private static Function<Object, Tag> findSerializer(Object value) {
-		Class<?> clazz = value.getClass();
-		for (var entry : SERIALIZERS.entrySet()) if (entry.getKey().isAssignableFrom(clazz)) return entry.getValue();
-		return null;
+	private static ListTag toListTag(List<?> list) {
+		List<Tag> tags = new ArrayList<>(list.size());
+		Class<? extends Tag> type = null;
+		for (Object element : list) {
+			Tag tag = toTag(element);
+			if (tag == null) continue;
+			if (type == null) type = tag.getClass();
+			else if (type != tag.getClass()) throw new IllegalArgumentException("NBT list must contain one tag type, found " + type.getSimpleName() + " and " + tag.getClass().getSimpleName());
+			tags.add(tag);
+		}
+		return new ListTag(type != null ? type : StringTag.class, tags);
 	}
 
 	private static Object fromTag(Tag tag) {
-		if (tag instanceof StringTag stringTag) return stringTag.getValue();
-		if (tag instanceof IntTag intTag) return intTag.getValue();
-		if (tag instanceof FloatTag floatTag) return floatTag.getValue();
-		if (tag instanceof DoubleTag doubleTag) return doubleTag.getValue();
-		if (tag instanceof ByteTag byteTag) return byteTag.getValue();
-		if (tag instanceof CompoundTag compoundTag) return fromTagMap(compoundTag.getValue());
-		if (tag instanceof ListTag listTag) return fromTagList(listTag);
-		return null;
+		if (tag instanceof CompoundTag compound) return fromTagMap(compound.getValue());
+		if (tag instanceof ListTag list) {
+			List<Object> result = new ArrayList<>();
+			for (Tag element : list.getValue()) {
+				Object value = fromTag(element);
+				if (value != null) result.add(value);
+			}
+			return result;
+		}
+		return tag.getValue();
 	}
 
 	private static Map<String, Object> fromTagMap(Map<String, Tag> tags) {
@@ -145,68 +174,14 @@ public class SkillAttribute {
 		return result;
 	}
 
-	private static List<Object> fromTagList(ListTag listTag) {
-		List<Object> result = new ArrayList<>();
-		for (Tag tag : listTag.getValue()) {
-			Object value = fromTag(tag);
-			if (value != null) {
-				result.add(value);
-			}
-		}
-		return result;
-	}
+	public enum AttributeKeys {
+		SKILL, ACTIVATOR, POWER, COOLDOWN, SNEAKING, SIGNAL, VARIABLES, CANCEL_EVENT, SHOW_COOLDOWN;
 
-	@Override
-	public String toString() {
-		return data.toString();
-	}
-
-	public static enum AttributeKeys {
-		SKILL,
-		ACTIVATOR,
-		POWER,
-		COOLDOWN,
-		SNEAKING,
-		SIGNAL,
-		VARIABLES,
-		CANCEL_EVENT,
-		SHOW_COOLDOWN;
+		private final String key = name().toLowerCase(Locale.ROOT);
 
 		@Override
 		public String toString() {
-			return name().toLowerCase();
+			return key;
 		}
-	}
-
-	static {
-		SERIALIZERS.put(Byte.class, v -> new ByteTag((Byte)v));
-		SERIALIZERS.put(String.class, v -> new StringTag((String)v));
-		SERIALIZERS.put(Integer.class, v -> new IntTag((Integer)v));
-		SERIALIZERS.put(Float.class, v -> new FloatTag((Float)v));
-		SERIALIZERS.put(Double.class, v -> new DoubleTag((Double)v));
-		SERIALIZERS.put(Boolean.class, v -> new ByteTag((byte)((Boolean)v ? 1 : 0)));
-		SERIALIZERS.put(Map.class, v -> {
-			Map<String, Tag> tags = new HashMap<>();
-			Map<?, ?> map = (Map<?, ?>)v;
-			for (var entry : map.entrySet()) {
-				String key = String.valueOf(entry.getKey());
-				Tag tag = toTag(entry.getValue());
-				if (tag != null) tags.put(key, tag);
-			}
-			return MythicBukkit.inst().getVolatileCodeHandler().createCompoundTag(tags);
-		});
-		SERIALIZERS.put(List.class, value -> {
-			List<Tag> tags = new ArrayList<>();
-			Class<? extends Tag> type = null;
-			for (Object element : (List<?>) value) {
-				Tag tag = toTag(element);
-				if (tag == null) continue;
-				if (type == null) type = tag.getClass();
-				else if (!type.equals(tag.getClass())) throw new IllegalArgumentException("NBT List must contain only one tag type. Found " + type.getSimpleName() + " and " + tag.getClass().getSimpleName());
-				tags.add(tag);
-			}
-			if (type == null) type = StringTag.class;
-			return new ListTag(type, tags);
-		});
 	}
 }

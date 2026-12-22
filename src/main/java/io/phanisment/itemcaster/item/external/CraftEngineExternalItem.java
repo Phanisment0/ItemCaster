@@ -20,6 +20,7 @@ public class CraftEngineExternalItem implements IExternalItem {
 	@Override
 	public Optional<ItemStack> resolve(String[] parts, MythicItem item) {
 		CustomItem<ItemStack> ci = CraftEngineItems.byId(new Key(parts[1], parts[2]));
+		if (ci == null) return Optional.empty();
 		if (ci.isEmpty()) {
 			MythicLogger.errorItemConfig(item, item.getConfig(), "CraftEngine item not found: " + parts[1] + ":" + parts[2]);
 			return Optional.empty();

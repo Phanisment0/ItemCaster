@@ -13,8 +13,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * WARNING: Do not use this class if the feature is contains user input.
- * 
+ * WARNING: Do not use this class if the feature is containing user input.
+ * <p>
  * Utility class for logging and messaging in the ItemCaster plugin.
  * Provides methods to send messages to players, the console, or other command senders,
  * with built-in support for prefixing and debug-level logging.

@@ -4,25 +4,9 @@ package io.phanisment.itemcaster.menu.editor;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.phanisment.itemcaster.menu.editor.buttons.ItemEditorButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditAbilitiesButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditCustomModelDataButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditDisplayButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditDurabilityButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditFireResistanceButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditGlintButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditGroupButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditLoreButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditMaterialButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditMaxDurabilityButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditMaxStackButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditModelItemButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditRarityButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditTemplateButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditTrimButton;
-import io.phanisment.itemcaster.menu.editor.buttons.EditUnbreakableButton;
+import io.phanisment.itemcaster.menu.editor.buttons.*;
 
-public final class ItemEditorButtons {
+ public final class ItemEditorButtons {
 	private final List<ItemEditorButton> BUTTONS = new ArrayList<>();
 
 	public void reload() {
@@ -40,6 +24,7 @@ public final class ItemEditorButtons {
 		new EditMaxStackButton();
 		new EditFireResistanceButton();
 		new EditUnbreakableButton();
+		new EditKeepOnDeathButton();
 		new EditAbilitiesButton();
 		new EditRarityButton();
 	}

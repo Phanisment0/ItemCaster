@@ -5,11 +5,11 @@ public final class VariableParser {
 	Format: <yellow>key=value</yellow>
 	Example:<gray>
 	 damage=10
-	 name=\"Joe\"
+	 name="Joe"
 	 light=true</gray>
 
 	Typed Value (Optional):<yellow>
-	 (string) \"text\"
+	 (string) "text"
 	 (number) 1 or 1.5
 	  (float)
 	  (integer)
@@ -17,7 +17,7 @@ public final class VariableParser {
 
 	Format: <yellow>key=(type)value</yellow>
 	Example:<gray>
-	 string_number=\"10\" or string_number=(string)10
+	 string_number="10" or string_number=(string)10
 	 number=10 or number=1.5
 	 boolean=true or boolean=false</gray>
 	
@@ -26,7 +26,7 @@ public final class VariableParser {
 	
 	public static final String EDIT_GUIDE = """
 	Typed Value (Optional):<yellow>
-	 (string) \"text\"
+	 (string) "text"
 	 (number) 1 or 1.5
 	  (float)
 	  (integer)
@@ -34,7 +34,7 @@ public final class VariableParser {
 
 	Format: <yellow>(type)value</yellow>
 	Example:<gray>
-	 \"10\" or (string)10
+	 "10" or (string)10
 	 10 or 1.5
 	 true or false</gray>
 	
@@ -147,6 +147,6 @@ public final class VariableParser {
 		return "null";
 	}
 
-	public static record VariableData(String key, Object value) {
+	public record VariableData(String key, Object value) {
 	}
 }

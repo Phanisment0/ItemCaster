@@ -21,9 +21,9 @@ import io.phanisment.itemcaster.util.MythicMobsUtil;
 public class HandActivator {
 	private final Player player;
 	private final IActivator activator;
-	private Identifier ability_id = null;
+	private final Identifier ability_id;
 	private String signal = null;
-	private ProfileData data;
+	private final ProfileData data;
 
 	public HandActivator(Player player, IActivator activator) {
 		this.player = player;

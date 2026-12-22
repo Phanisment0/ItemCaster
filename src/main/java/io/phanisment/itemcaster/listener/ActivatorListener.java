@@ -1,5 +1,6 @@
 package io.phanisment.itemcaster.listener;
 
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -21,7 +22,6 @@ import org.bukkit.event.block.BlockDamageAbortEvent;
 
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
@@ -58,7 +58,7 @@ public class ActivatorListener implements Listener {
 	}
 
 	@EventHandler
-	public void onPlayerSwing(PlayerAnimationEvent e) {
+	public void onPlayerSwing(PlayerArmSwingEvent e) {
 		Player player = e.getPlayer();
 		new HandActivator(player, Activator.LEFT_CLICK).execute();
 		PlayerInventory inv = player.getInventory();
@@ -67,13 +67,19 @@ public class ActivatorListener implements Listener {
 				ItemStack main = inv.getItemInMainHand();
 				if (ItemUtil.validateItem(main)) new SkillActivator(player, Activator.LEFT_CLICK, main).execute();
 				if (ItemUtil.validateItem(main) && player.isSneaking()) new SkillActivator(player, Activator.SHIFT_LEFT_CLICK, main).execute();
-				for (ItemStack armor : inv.getArmorContents()) if (ItemUtil.validateItem(main)) new SkillActivator(player, Activator.LEFT_CLICK, armor).execute();
+				for (ItemStack armor : inv.getArmorContents()) {
+					if (armor == null) return;
+					if (ItemUtil.validateItem(main)) new SkillActivator(player, Activator.LEFT_CLICK, armor).execute();
+				}
 				break;
 			case OFF_ARM_SWING:
 				ItemStack off = inv.getItemInOffHand();
 				if (ItemUtil.validateItem(off)) new SkillActivator(player, Activator.LEFT_CLICK, off).execute();
 				if (ItemUtil.validateItem(off) && player.isSneaking()) new SkillActivator(player, Activator.SHIFT_LEFT_CLICK, off).execute();
-				for (ItemStack armor : inv.getArmorContents()) if (ItemUtil.validateItem(off)) new SkillActivator(player, Activator.LEFT_CLICK, armor).execute();
+				for (ItemStack armor : inv.getArmorContents()) {
+					if (armor == null) return;
+					if (ItemUtil.validateItem(off)) new SkillActivator(player, Activator.LEFT_CLICK, armor).execute();
+				}
 				break;
 		}
 	}
@@ -360,9 +366,6 @@ public class ActivatorListener implements Listener {
 		ItemUtil.runSkill(player, Activator.TELEPORT);
 
 		switch (e.getCause()) {
-			case CHORUS_FRUIT:
-				ItemUtil.runSkill(player, Activator.TELEPORTED_BY_CHORUS_FRUIT);
-				break;
 			case COMMAND:
 				ItemUtil.runSkill(player, Activator.TELEPORTED_BY_COMMAND);
 				break;

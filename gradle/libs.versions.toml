@@ -1,0 +1,54 @@
+[versions]
+# Minecraft
+paper-api = "26.3.build.+"
+minecraft = "26.3"
+
+# Gradle Plugins
+paperweight-userdev = "2.0.0-beta.24"
+shadow = "9.6.1"
+run-task = "3.2.0"
+junit5 = "5.14.5"
+
+# Core Dependencies
+mythicmobs = "5.14.0"
+bstats = "3.0.2"
+
+# Optional Plugin APIs
+placeholderapi = "2.11.6"
+
+# Plugin Compatibility
+craftengine = "0.0.66"
+itemsadder = "4.0.18-beta-10"
+oraxen = "1.167.0"
+nexo = "1.0.0"
+auraskills = "2.2.4"
+
+
+[libraries]
+# Test Unit
+junit-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit5" }
+junit-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit5" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher", version = "1.14.5" }
+
+# Core API
+mythicmobs = { module = "io.lumine:Mythic-Dist", version.ref = "mythicmobs" }
+
+# Bundled Libraries
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+
+# Optional Plugin APIs
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
+
+# Plugin Compatibility
+itemsadder = { module = "beer.devs:itemsadder-api", version.ref = "itemsadder" }
+oraxen = { module = "io.th0rgal:oraxen", version.ref = "oraxen" }
+nexo = { module = "com.nexomc:nexo", version.ref = "nexo" }
+craftengine-core = { module = "net.momirealms:craft-engine-core", version.ref = "craftengine" }
+craftengine-bukkit = { module = "net.momirealms:craft-engine-bukkit", version.ref = "craftengine" }
+auraskills = { module = "dev.aurelium:auraskills-api-bukkit", version.ref = "auraskills" }
+
+
+[plugins]
+paperweight-userdev = { id = "io.papermc.paperweight.userdev", version.ref = "paperweight-userdev" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-task" }

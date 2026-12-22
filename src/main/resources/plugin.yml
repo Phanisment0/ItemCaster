@@ -1,9 +1,12 @@
 name: ItemCaster
-version: ${version}
-author: Phanisment
-description: A rewrite version of ItemCaster that has same functionality, Cast skill using item.
-main: ${main_class}
-api-version: 1.20
+description: $description
+prefix: item-caster
+version: '${version}'
+
+main: io.phanisment.itemcaster.ItemCaster
+api-version: '26.3'
+load: STARTUP
+
 depend:
 - MythicMobs
 softdepend:
@@ -12,8 +15,7 @@ softdepend:
 - ItemsAdder
 - Oraxen
 - Nexo
-# libraries:
-# - org.javassist:javassist:3.32.0-GA
+
 commands:
   itemcaster:
     aliases:
@@ -27,3 +29,6 @@ commands:
     aliases:
     - hct
     permission: default
+
+authors: [Phanisment]
+website: https://modrinth.com/plugin/item-caster

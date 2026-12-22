@@ -3,6 +3,7 @@ package io.phanisment.itemcaster;
 import java.util.HashMap;
 import java.util.Map;
 
+import io.phanisment.itemcaster.listener.*;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
@@ -15,18 +16,12 @@ import io.phanisment.itemcaster.command.ItemCasterCommand;
 import io.phanisment.itemcaster.command.ItemCasterMenuCommand;
 import io.phanisment.itemcaster.hand.HandCaster;
 import io.phanisment.itemcaster.util.CasterLogger;
-import io.phanisment.itemcaster.listener.ActivatorListener;
-import io.phanisment.itemcaster.listener.MythicListener;
-import io.phanisment.itemcaster.listener.PaperListener;
-import io.phanisment.itemcaster.listener.ProfileListener;
-import io.phanisment.itemcaster.listener.ProfileRunnable;
 import io.phanisment.itemcaster.mana_engine.ManaType;
 import io.phanisment.itemcaster.menu.MenuManager;
 import io.phanisment.itemcaster.parser.ProgressBarParse;
 import io.phanisment.itemcaster.profile.ProfileManager;
-import io.phanisment.itemcaster.listener.CasterRunnable;
 import io.phanisment.itemcaster.registry.ExternalItemRegistry;
-import io.phanisment.itemcaster.registry.MythicPlaceholderRegistery;
+import io.phanisment.itemcaster.registry.MythicPlaceholderRegistry;
 import io.phanisment.itemcaster.translation.Translation;
 import io.phanisment.itemcaster.translation.TranslationManager;
 import io.phanisment.itemcaster.item.external.CraftEngineExternalItem;
@@ -48,7 +43,7 @@ public final class ItemCaster extends LuminePlugin {
 	@Override
 	public void load() {
 		core = MythicBukkit.inst();
-		MythicPlaceholderRegistery.register();
+		MythicPlaceholderRegistry.register();
 	}
 
 	@Override
@@ -68,6 +63,7 @@ public final class ItemCaster extends LuminePlugin {
 		this.listen(new ActivatorListener());
 		this.listen(new MythicListener());
 		this.listen(new ProfileListener());
+		this.listen(new PlayerListener());
 
 		MenuManager.reload();
 
@@ -75,8 +71,7 @@ public final class ItemCaster extends LuminePlugin {
 		new ProfileRunnable().runTaskTimer(this, 1, 12000);
 		this.registerCommand("itemcaster", new ItemCasterCommand(this));
 		this.registerCommand("itemcastermenu", new ItemCasterMenuCommand(this));
-		getCommand("handcastertoggle").setExecutor(new HandCasterToggleCommand());
-		getCommand("handcastertoggle").setTabCompleter(new HandCasterToggleCommand());
+		this.registerCommand("handcastertoggle", new HandCasterToggleCommand());
 	}
 
 	@Override
@@ -85,10 +80,10 @@ public final class ItemCaster extends LuminePlugin {
 	}
 
 	/**
-	 * Check if plugin is enable or null.
+	 * Check if plugin is enabled or null.
 	 * 
 	 * @param plugin plugin name/id
-	 * @return true if plugin is enable
+	 * @return true if plugin is enabled
 	 */
 	private boolean hasPlugin(String plugin) {
 		return Bukkit.getPluginManager().getPlugin(plugin) != null || Bukkit.getPluginManager().isPluginEnabled(plugin);

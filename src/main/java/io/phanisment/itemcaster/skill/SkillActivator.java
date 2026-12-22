@@ -4,7 +4,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import io.lumine.mythic.api.skills.Skill;
-import io.lumine.mythic.bukkit.MythicBukkit;
 import io.lumine.mythic.core.utils.jnbt.CompoundTag;
 import io.lumine.mythic.core.utils.jnbt.ListTag;
 import io.lumine.mythic.core.utils.jnbt.Tag;
@@ -19,8 +18,10 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 
+import static io.phanisment.itemcaster.ItemCaster.core;
+
 public class SkillActivator {
-	public static final String INSTANE = "ItemCaster";
+	public static final String INSTANCE = "ItemCaster";
 	public static final String ABILITIES = "abilities";
 
 	private final Player player;
@@ -38,10 +39,10 @@ public class SkillActivator {
 
 	public SkillActivator(Player player, IActivator activator, @Nonnull ItemStack item) {
 		this(player, activator);
-		CompoundTag tc = MythicBukkit.inst().getVolatileCodeHandler().getItemHandler().getNBTData(item);
+		CompoundTag tc = core().getVolatileCodeHandler().getItemHandler().getNBTData(item);
 		if (tc == null) return;
-		if (!tc.containsKey(INSTANE)) return;
-		CompoundTag inst = tc.getCompound(INSTANE);
+		if (!tc.containsKey(INSTANCE)) return;
+		CompoundTag inst = tc.getCompound(INSTANCE);
 		if (inst == null) return;
 		if (!inst.containsKey(ABILITIES)) return;
 		this.setAttributes(inst.getListTag(ABILITIES));
@@ -58,13 +59,13 @@ public class SkillActivator {
 				CasterLogger.info("Event is {0} and skill {1} is not empty", event, skill);
 				CasterLogger.info("{0} is equal {1}", event, activator);
 				
-				Optional<Skill> mybe_skill = MythicMobsUtil.toSkill(skill);
-				if (!mybe_skill.isPresent()) continue;
+				Optional<Skill> maybe_skill = MythicMobsUtil.toSkill(skill);
+				if (maybe_skill.isEmpty()) continue;
 				
-				this.CANCEL_EVENT = attribute.get(AttributeKeys.CANCEL_EVENT, Boolean.class, false); 
+				this.CANCEL_EVENT = attribute.get(AttributeKeys.CANCEL_EVENT, Boolean.class, false);
 				if (event.equals("SIGNAL") && signal.equals(attribute.get(AttributeKeys.SIGNAL, String.class, ""))) continue;
 
-				new SkillExecutor(mybe_skill.get(), player).setAttribute(attribute).execute();
+				new SkillExecutor(maybe_skill.get(), player).setAttribute(attribute).execute();
 			}
 		}
 	}

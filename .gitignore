@@ -2,7 +2,8 @@
 .gradle
 build/
 libs
-server.bat
+run
+
 
 # JDTLS files
 .classpath

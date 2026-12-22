@@ -1,9 +1,10 @@
 package io.phanisment.itemcaster.item.external;
 
+import dev.lone.itemsadder.api.CustomStack;
 import org.bukkit.inventory.ItemStack;
 import io.lumine.mythic.core.items.MythicItem;
 import io.lumine.mythic.core.logging.MythicLogger;
-import dev.lone.itemsadder.api.CustomStack;
+
 import java.util.Optional;
 
 public class ItemsAdderExternalItem implements IExternalItem {

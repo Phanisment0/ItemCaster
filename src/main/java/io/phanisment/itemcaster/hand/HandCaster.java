@@ -3,6 +3,7 @@ package io.phanisment.itemcaster.hand;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -21,7 +22,7 @@ public final class HandCaster {
 			parent_file.mkdirs();
 			ItemCaster.inst().saveResource("hand/example.yml", false);
 		}
-		for (File file : parent_file.listFiles()) {
+		for (File file : Objects.requireNonNull(parent_file.listFiles())) {
 			String file_name = fileName(file.getName());
 			if (ValidateString.containsSpecial(file_name)) {
 				CasterLogger.send("<red>File name can't have special character/whitespace:</red> " + file.getName());

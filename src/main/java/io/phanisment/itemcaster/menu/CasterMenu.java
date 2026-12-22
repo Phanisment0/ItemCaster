@@ -46,7 +46,7 @@ public abstract class CasterMenu<T> extends ReloadableMenu<T> {
 		return builder;
 	}
 
-	public static final void playMenuClick(Player player) {
+	public static void playMenuClick(Player player) {
 		double volume = (Double)MENU_CLICK_VOLUME.get();
 		double pitch = (Double)MENU_CLICK_PITCH.get();
 		player.playSound(player.getLocation(), (String)MENU_CLICK_SOUND.get(), (float)volume, (float)pitch);
