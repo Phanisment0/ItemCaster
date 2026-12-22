@@ -19,9 +19,9 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582
     - name: Build with Gradle Wrapper
-      run: gradle build
+      run: ./gradlew build --no-daemon
     - name: Find correct JAR
-      id: findjar
+      id: finder
       run: |
         output="$(find build/libs -type f ! -name "*-dev.jar" ! -name "*-sources.jar" -printf "%f\n" | head -n1)"
         if [ -z "$output" ]; then echo "No JAR found" >&2; exit 1; fi
@@ -32,7 +32,7 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         upload_url: ${{ github.event.release.upload_url }}
-        asset_path: build/libs/${{ steps.findjar.outputs.jarname }}
+        asset_path: build/libs/${{ steps.finder.outputs.jarname }}
         asset_name: ItemCaster-${{ github.event.release.tag_name }}.jar
         asset_content_type: application/java-archive
     - name: Upload to Modrinth
@@ -48,7 +48,7 @@ jobs:
         game-versions: |-
           1.21.x
           26.x
-        files: build/libs/${{ steps.findjar.outputs.jarname }}
+        files: build/libs/${{ steps.finder.outputs.jarname }}
         dependencies: |-
           [{
             "project_id": "NLuc7Jjh",
