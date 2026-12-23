@@ -1,0 +1,22 @@
+Menu:
+  Size: 27
+  Schema:
+  - Y Y Y Y 0 N N N N
+  - Y Y Y Y 0 N N N N
+  - Y Y Y Y 0 N N N N
+  Icons:
+    FILL:
+      Mapping: 0
+      Material: GRAY_STAINED_GLASS_PANE
+      Display: ''
+    BUTTON_CONFIRM:
+      Mapping: Y
+      Material: LIME_STAINED_GLASS_PANE
+      Display: '<green>Confirm Removal'
+      Lore:
+      - ''
+      - '<red>WARNING: This action cannot be undone.'
+    BUTTON_CANCEL:
+      Mapping: N
+      Material: RED_STAINED_GLASS_PANE
+      Display: '<red>Cancel'

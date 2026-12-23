@@ -1,7 +1,6 @@
 package io.phanisment.itemcaster.translation;
 
 import java.text.MessageFormat;
-
 import org.bukkit.configuration.ConfigurationSection;
 
 public class Translation {
@@ -16,6 +15,8 @@ public class Translation {
 	}
 
 	public String get(String path, Object... args) {
-		return MessageFormat.format(config.getString(path, path), args);
+		String text = get(path);
+		if (args.length == 0) return text;
+		return MessageFormat.format(text.replace("'", "''"), args);
 	}
 }

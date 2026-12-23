@@ -1,5 +1,6 @@
 package io.phanisment.itemcaster.item;
 
+import io.phanisment.itemcaster.menu.item.ItemRemoveOptionMenuContext;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -102,15 +103,15 @@ public class CasterItem implements MenuData<ItemBrowseMenuContext> {
 			CasterColorCode.GREEN + "✉ <gray>L - Get the Item",
 			CasterColorCode.ORANGE + "✎ <gray>R - Edit the Item",
 			CasterColorCode.MAGENTA + "☈ <gray>S+R - " + CasterColorCode.RED + "Remove the Item"
-		)).click((context, player) -> {
+		)).click((_, player) -> {
 			CasterMenu.playMenuClick(player);
 			player.getInventory().addItem(this.getItemStack());
-		}).rightClick((context, player) -> {
+		}).rightClick((_, player) -> {
 			CasterMenu.playMenuClick(player);
 			MenuManager.ITEM_EDITOR.open(player, this);
-		}).shiftRightClick((ctx, p) -> {
-			this.delete();
-			ctx.open(p);
+		}).shiftRightClick((_, p) -> {
+			CasterMenu.playMenuClick(p);
+			MenuManager.ITEM_REMOVE_OPTION_MENU.open(p, new ItemRemoveOptionMenuContext(this));
 		}).build();
 	}
 

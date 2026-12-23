@@ -3,6 +3,7 @@ package io.phanisment.itemcaster.menu;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.phanisment.itemcaster.menu.item.ItemRemoveOptionMenu;
 import org.bukkit.Material;
 
 import io.phanisment.itemcaster.hand.SlotActivator;
@@ -32,7 +33,10 @@ public class MenuManager {
 	public static final ItemAbilityButtons ITEM_ABILITY_BUTTONS = new ItemAbilityButtons();
 
 	public static final MainMenu MAIN = new MainMenu();
+
 	public static final ItemBrowseMenu ITEM_BROWSE = new ItemBrowseMenu();
+	public static final ItemRemoveOptionMenu ITEM_REMOVE_OPTION_MENU = new ItemRemoveOptionMenu();
+
 	public static final ItemEditorMenu ITEM_EDITOR = new ItemEditorMenu();
 	public static final ItemAbilitiesMenu ITEM_ABILITIES = new ItemAbilitiesMenu();
 	public static final ItemAbilityMenu ITEM_ABILITY = new ItemAbilityMenu();
@@ -56,6 +60,8 @@ public class MenuManager {
 
 		MAIN.reload();
 		ITEM_BROWSE.reload();
+		ITEM_REMOVE_OPTION_MENU.reload();
+
 		ITEM_EDITOR.reload();
 		ITEM_ABILITIES.reload();
 		ITEM_ABILITY.reload();

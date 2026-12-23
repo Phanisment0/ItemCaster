@@ -36,6 +36,21 @@ Template
 
 ---
 
+2.3.1
+## Changes
+- When you remove item will require to confirm removal instead of just remove the item.
+
+# Developer
+## Added
+- Add more test unit
+
+## Changes
+- Cached prefix message
+- Refactor `Identifier`
+- Refactor `DataPathParser`
+
+---
+
 2.3.0
 ## New Features
 - Add item Options `KeepOnDeath` with its button in menu.
@@ -54,7 +69,7 @@ Template
 
 ---
 
-2.2.2
+2.2.1-fix
 ## Fix
 - Remove debugging message.
 

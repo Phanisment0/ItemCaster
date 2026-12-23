@@ -106,10 +106,9 @@ public final class ItemCaster extends LuminePlugin {
 		Storage.lang = this.getConfig().getString("lang", "en_us");
 		
 		LANG = TranslationManager.load();
-		
-		Storage.prefix = LANG.get("prefix");
+		Storage.setPrefix(LANG.get("prefix"));
 		Storage.debugging = this.getConfig().getBoolean("debug", false);
-		ProgressBarParse.TOTAL_BARS = this.getConfig().getInt("cooldown_bar.length", 20);
+		ProgressBarParse.TOTAL_BARS = this.getConfig().getInt("cooldown-bar.length", 20);
 
 		HandCaster.load();
 	}

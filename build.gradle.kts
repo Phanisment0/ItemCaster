@@ -25,16 +25,25 @@ repositories {
 	maven("https://maven.devs.beer/")
 }
 
+val mockitoAgent = configurations.create("mockitoAgent")
+
 dependencies {
 	// Test Unit
 	testImplementation(libs.junit.api)
 	testRuntimeOnly(libs.junit.engine)
 	testRuntimeOnly(libs.junit.launcher)
 
+	// Mockito
+	testImplementation(libs.mockito.core)
+	mockitoAgent(libs.mockito.core) {
+		isTransitive = false
+	}
+
 	// Core API
 	paperweight.paperDevBundle(libs.versions.paper.api.get())
 
 	compileOnly(libs.mythicmobs)
+	testRuntimeOnly(libs.mythicmobs)
 
 	// Bundled Libraries
 	implementation(libs.bstats.bukkit)
@@ -99,7 +108,7 @@ tasks.runServer {
 
 tasks.test {
 	useJUnitPlatform()
-
+	jvmArgs("-javaagent:${mockitoAgent.asPath}")
 	testLogging {
 		events("passed", "skipped", "failed")
 	}

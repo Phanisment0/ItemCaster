@@ -1,6 +1,5 @@
 example_hand_abilities:
   Display: Example
-# ComboActivator: false
   Abilities:
   - skill: example
     activator: left_click

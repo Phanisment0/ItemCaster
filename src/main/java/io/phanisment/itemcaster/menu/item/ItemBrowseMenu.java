@@ -43,7 +43,7 @@ public class ItemBrowseMenu extends CasterMenu<ItemBrowseMenuContext> {
 	@Override
 	public EditableMenuBuilder<ItemBrowseMenuContext> build(EditableMenuBuilder<ItemBrowseMenuContext> builder) {
 		builder = this.addPageButtons(builder);
-		builder.getIcon("BACK_BUTTON").ifPresent(icon -> icon.getBuilder().click((ctx, p) -> MenuManager.MAIN.open(p)));
+		builder.getIcon("BACK_BUTTON").ifPresent(icon -> icon.getBuilder().click((_, p) -> MenuManager.MAIN.open(p)));
 		builder.getIcon("FILTER_BUTTON").ifPresent(icon -> icon.getBuilder().click((ctx, p) -> {
 			playMenuClick(p);
 			p.closeInventory();
@@ -67,7 +67,7 @@ public class ItemBrowseMenu extends CasterMenu<ItemBrowseMenuContext> {
 	private void createItem(Player player, ItemBrowseMenuContext ctx) {
 		player.closeInventory();
 		CasterLogger.send(player, "Enter id and pack for the new item, type <yellow>'cancel'</yellow> to cancle");
-		CasterLogger.send(player, "<yellow>Type the folowing orders: <item_name> [pack] [file_name]");
+		CasterLogger.send(player, "<yellow>Type the following orders: <item_name> [pack] [file_name]");
 		ChatPrompt.listen(player, i -> handlerCreateItem(player, i, ctx)).thenAcceptSync(in -> ctx.open(player));
 	}
 
@@ -82,7 +82,7 @@ public class ItemBrowseMenu extends CasterMenu<ItemBrowseMenuContext> {
 
 		String name = parts[0];
 		String pack_name = "";
-		String file_name = "itemcaster_generated_items";
+		String file_name = "itemcaster-generated";
 
 		File file_loc;
 

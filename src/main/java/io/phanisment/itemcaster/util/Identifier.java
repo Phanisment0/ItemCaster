@@ -3,13 +3,10 @@ package io.phanisment.itemcaster.util;
 import java.util.Objects;
 
 /**
- * This code is from source code <a href="https://maven.fabricmc.net/docs/yarn-1.21.1+build.3/net/minecraft/util/Identifier.html">Identifier</a> fabric yarn,
- * but I change some to become more flexible.
+ * Based on Fabric Yarn's <a href="https://maven.fabricmc.net/docs/yarn-1.21.1+build.3/net/minecraft/util/Identifier.html">Identifier</a>,
+ * with some changes to make it more flexible.
  */
 public final class Identifier implements Comparable<Identifier> {
-	private static final int MAX_VALID_CHAR = 128;
-	private static final boolean[] VALID_PATH = new boolean[MAX_VALID_CHAR];
-	private static final boolean[] VALID_NAMESPACE = new boolean[MAX_VALID_CHAR];
 	private static final char NAMESPACE_SEPARATOR = ':';
 	private static final String DEFAULT_NAMESPACE = "minecraft";
 
@@ -17,61 +14,45 @@ public final class Identifier implements Comparable<Identifier> {
 	private final String path;
 
 	/**
-	 * Automatically converts a valid identifier string into an Identifier.
-	 * <p>
-	 * Example:
-	 *  namespace:path
-	 * 
-	 * @param text input string
+	 * Parses "namespace:path" or "path".
+	 *
 	 * @throws IllegalIdentifierException if text is invalid
 	 */
 	public Identifier(String text) throws IllegalIdentifierException {
 		this(split(text));
 	}
 
-	public Identifier(String namespace, String path) throws IllegalIdentifierException {
-		if (namespace == null || namespace.isEmpty()) this.namespace = DEFAULT_NAMESPACE;
-		else if (!validNamespace(namespace)) throw new IllegalIdentifierException("Invalid namespace: " + namespace);
-		else this.namespace = namespace;
+	private Identifier(String[] parts) throws IllegalIdentifierException {
+		this(parts[0], parts[1]);
+	}
 
-		if (!validPath(path)) throw new IllegalIdentifierException("Invalid path: " + path);
+	public Identifier(String namespace, String path) throws IllegalIdentifierException {
+		if (namespace == null || namespace.isEmpty()) namespace = DEFAULT_NAMESPACE;
+		if (!isValid(namespace, false)) throw new IllegalIdentifierException("Invalid namespace: " + namespace);
+		if (!isValid(path, true)) throw new IllegalIdentifierException("Invalid path: " + path);
+
+		this.namespace = namespace;
 		this.path = path;
 	}
 
-	public Identifier(Identifier clone) throws IllegalIdentifierException {
-		this.namespace = clone.namespace;
-		this.path = clone.path;
+	public Identifier(Identifier other) {
+		this.namespace = other.namespace;
+		this.path = other.path;
 	}
 
-	private static Identifier split(String text) throws IllegalIdentifierException {
+	private static String[] split(String text) throws IllegalIdentifierException {
 		if (text == null || text.isEmpty()) throw new IllegalIdentifierException("Identifier cannot be empty");
 
-		int separate_loc = -1;
-		for (int i = 0; i < text.length(); i++) if (text.charAt(i) == NAMESPACE_SEPARATOR) {
-			separate_loc = i;
-			break;
-		}
-
-		String namespace;
-		String path;
-
-		if (separate_loc == -1) {
-			namespace = DEFAULT_NAMESPACE;
-			path = text;
-		} else {
-			namespace = separate_loc == 0 ? DEFAULT_NAMESPACE : text.substring(0, separate_loc);
-			path = text.substring(separate_loc + 1);
-		}
-
-		if (path.isEmpty()) throw new IllegalIdentifierException("Path cannot be empty");
-		return new Identifier(namespace, path);
+		int index = text.indexOf(NAMESPACE_SEPARATOR);
+		if (index == -1) return new String[] { DEFAULT_NAMESPACE, text };
+		return new String[] { text.substring(0, index), text.substring(index + 1) };
 	}
 
-	public static Identifier of(String identifier) {
+	public static Identifier of(String text) {
 		try {
-			return new Identifier(identifier);
+			return new Identifier(text);
 		} catch (IllegalIdentifierException e) {
-			e.printStackTrace();
+			CasterLogger.log(e.getMessage());
 			return null;
 		}
 	}
@@ -80,63 +61,39 @@ public final class Identifier implements Comparable<Identifier> {
 		try {
 			return new Identifier(namespace, path);
 		} catch (IllegalIdentifierException e) {
-			e.printStackTrace();
+			CasterLogger.log(e.getMessage());
 			return null;
 		}
 	}
 
+	/** Identifier is immutable, so no copy is needed. */
 	public static Identifier of(Identifier identifier) {
-		try {
-			return new Identifier(identifier);
-		} catch (IllegalIdentifierException e) {
-			e.printStackTrace();
-			return null;
-		}
+		return identifier;
 	}
 
 	public String namespace() {
-		return this.namespace;
+		return namespace;
 	}
 
 	public String path() {
-		return this.path;
+		return path;
 	}
 
-	public boolean empty() {
-		return this.namespace == null || this.path == null;
-	}
-
-	private static boolean validPath(String text) {
+	private static boolean isValid(String text, boolean isPath) {
 		if (text == null || text.isEmpty()) return false;
-		for (int i = 0; i < text.length(); i++) if (!allowedPath(text.charAt(i))) return false;
+		for (int i = 0; i < text.length(); i++) {
+			char c = text.charAt(i);
+			boolean common = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-' || c == '.';
+			if (!common && !(isPath && (c == '/' || c == NAMESPACE_SEPARATOR))) return false;
+		}
 		return true;
-	}
-
-	private static boolean validNamespace(String text) {
-		if (text == null || text.isEmpty()) return false;
-		for (int i = 0; i < text.length(); i++) if (!allowedNamespace(text.charAt(i))) return false;
-		return true;
-	}
-
-	private static boolean allowedPath(char c) {
-		return c < MAX_VALID_CHAR && VALID_PATH[c];
-	}
-
-	private static boolean allowedNamespace(char c) {
-		return c < MAX_VALID_CHAR && VALID_NAMESPACE[c];
 	}
 
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) return true;
-		if (!(o instanceof Identifier result)) return false;
-		return namespace.equals(result.namespace) && path.equals(result.path);
-	}
-
-	@Override
-	public int compareTo(Identifier o) {
-		int result = namespace.compareTo(o.namespace);
-		return result != 0 ? result : path.compareTo(o.path);
+		if (!(o instanceof Identifier other)) return false;
+		return namespace.equals(other.namespace) && path.equals(other.path);
 	}
 
 	@Override
@@ -145,21 +102,13 @@ public final class Identifier implements Comparable<Identifier> {
 	}
 
 	@Override
-	public String toString() {
-		return namespace + NAMESPACE_SEPARATOR + path;
+	public int compareTo(Identifier other) {
+		int result = namespace.compareTo(other.namespace);
+		return result != 0 ? result : path.compareTo(other.path);
 	}
 
-	static {
-		for (char c = 'a'; c <= 'z'; c++) VALID_PATH[c] = true;
-		for (char c = '0'; c <= '9'; c++) VALID_PATH[c] = true;
-		VALID_PATH['_'] = true;
-		VALID_PATH['-'] = true;
-		VALID_PATH['.'] = true;
-		VALID_PATH['/'] = true;
-		VALID_PATH[':'] = true;
-
-		for (char c = 'a'; c <= 'z'; c++) VALID_NAMESPACE[c] = true;
-		for (char c = '0'; c <= '9'; c++) VALID_NAMESPACE[c] = true;
-		VALID_NAMESPACE['_'] = true;
+	@Override
+	public String toString() {
+		return namespace + NAMESPACE_SEPARATOR + path;
 	}
 }
